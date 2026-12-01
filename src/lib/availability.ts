@@ -59,7 +59,7 @@ export function checkAvailability(
 
   // AC2: max 120 minutes
   if (end - start > MAX_BOOKING_MINUTES) {
-    reasons.push(`Bookings cannot be longer than 120 minutes (yours is ${end - start} min).`);
+    reasons.push(`Invalid duration: booking must be between 1 and 120 minutes. You requested ${end - start} minutes.`);
   }
 
   // AC3: room blocked

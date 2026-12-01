@@ -310,4 +310,18 @@ describe("checkAvailability — regression gaps", () => {
       expect(room.bookings).toEqual(snap!.bookings);
     }
   });
+
+  // Gap R3: Issue #2 regression guard for 121-minute request — verifies the
+  // updated validation message from Issue #1 and ensures bookings stay intact.
+  it("R3: 720–841 (121 min) → unavailable with updated validation feedback (Issue #2)", () => {
+    const room = makeRoom();
+    const before = snapshotBookings(room);
+
+    const reasons = expectUnavailable(checkAvailability(room, 720, 841, NOW));
+
+    expect(reasons).toContain(
+      "Invalid duration: booking must be between 1 and 120 minutes. You requested 121 minutes."
+    );
+    expect(room.bookings).toEqual(before);
+  });
 });

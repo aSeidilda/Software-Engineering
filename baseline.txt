@@ -33,7 +33,7 @@ status: available
 ## 121 minutes (720-841, room 301, now 600)
 input: room=room-301 start=720 end=841 now=600
 status: unavailable
-reason[0]: Bookings cannot be longer than 120 minutes (yours is 121 min).
+reason[0]: Invalid duration: booking must be between 1 and 120 minutes. You requested 121 minutes.
 reason[1]: Overlaps existing booking "Project Sprint" (14:00–15:30).
 
 ## blocked room, valid slot (800-860, room 102, now 720)
